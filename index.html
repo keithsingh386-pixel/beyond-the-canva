@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond the Canvas - Color Theory & Emotional Impact</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #8B5CF6 0%, #D946EF 50%, #EC4899 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-size: 3.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #FFFFFF, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #FFD700;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border-left: 5px solid #FFD700;
+            position: relative;
+        }
+
+        .section h2 {
+            font-size: 2.2em;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-number {
+            background: linear-gradient(45deg, #FF6B6B, #FFD93D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            font-size: 1.8em;
+        }
+
+        .color-visual {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .adobe-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .icon:hover {
+            transform: translateY(-10px) scale(1.1);
+        }
+
+        .ps { background: linear-gradient(135deg, #281B4D, #4A2DD2); }
+        .ai { background: linear-gradient(135deg, #FF7B00, #FF9A00); }
+        .pr { background: linear-gradient(135deg, #D81F26, #FF4444); }
+
+        .hierarchy-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 30px 0;
+            align-items: center;
+        }
+
+        .hierarchy-item {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .first-read { 
+            background: rgba(255, 255, 255, 0.9);
+            color: #6B21A8;
+            font-size: 1.8em;
+        }
+
+        .second-read { 
+            background: rgba(128, 128, 128, 0.3);
+            color: white;
+            font-size: 1.4em;
+        }
+
+        .third-read { 
+            background: rgba(255, 217, 0, 0.2);
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .conclusion {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #1F2937;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 40px;
+        }
+
+        .signature {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.2em;
+            color: #FFD700;
+            font-style: italic;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .hierarchy-demo {
+                grid-template-columns: 1fr;
+            }
+            
+            .adobe-icons {
+                gap: 20px;
+            }
+            
+            .icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">Beyond the Canvas</h1>
+            <p class="subtitle">Color Theory and Emotional Impact</p>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-number">1</span> Focus: Pink/Purple Background + Colorful Elements</h2>
+            <p>The poster's foundation is a vibrant purple field with lighter pink wave patterns. Purple dominates because it sits at the intersection of red's energy and blue's calm. In color theory, purple is historically tied to <strong>creativity, imagination, and originality</strong> — all core to a design exhibition.</p>
+            
+            <div class="color-visual">
+                <div class="color-swatch" style="background: #8B5CF6;"></div>
+                <div class="color-swatch" style="background: #D946EF;"></div>
+                <div class="color-swatch" style="background: #EC4899;"></div>
+            </div>
+            
+            <p>The pink undertones soften it, preventing the design from feeling too heavy or formal. Against this, the central collage uses a full-spectrum burst: blue from Photoshop/Premiere icons, orange from Illustrator, yellow from the palette, red in the abstract painting, and neutral grays in the hand/camera.</p>
+            
+            <div class="adobe-icons">
+                <div class="icon ps">Ps</div>
+                <div class="icon ai">Ai</div>
+                <div class="icon pr">Pr</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-number">2</span> Why Vibrant Colors Were Chosen</h2>
+            <p>The creative industry relies on standing out, and muted colors would contradict that message. Vibrant colors were necessary here for three reasons:</p>
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li><strong>Industry signaling:</strong> Design, advertising, and digital art audiences expect bold palettes. The Adobe icons themselves are brand colors, so using them authentically signals professionalism to insiders.</li>
+                <li><strong>Energy:</strong> High saturation = high energy. An 8:00 AM – 5:00 PM exhibition needs to feel dynamic, not like a quiet gallery.</li>
+                <li><strong>Youth appeal:</strong> Pink and purple with neon accents skew young. If the event targets students, emerging designers, or Gen Z creatives in Nairobi, this palette speaks their visual language.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-number">3</span> Use of Color to Guide Attention</h2>
+            <p>Color creates a clear visual hierarchy, which is necessary on a poster meant to be read in 3 seconds:</p>
+            
+            <div class="hierarchy-demo">
+                <div>
+                    <div class="hierarchy-item first-read">1st Read: "BEYOND THE CANVAS"</div>
+                    <div class="hierarchy-item second-read">2nd Read: Tool Icons Flow</div>
+                    <div class="hierarchy-item third-read">3rd Read: Date/Time/Venue</div>
+                </div>
+                <div style="text-align: center;">
+                    <p><strong>White text on purple</strong> = Maximum contrast</p>
+                    <p><strong>Grayscale hand</strong> = Makes colors pop</p>
+                    <p><strong>Yellow accent</strong> = "Start here" marker</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><span class="section-number">4</span> Emotional Tone: Playful, Modern, Artistic</h2>
+            <p>The emotional impact is intentional, not accidental:</p>
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li><strong>Playful:</strong> Rounded, bubbly font + floating icons = "design is fun"</li>
+                <li><strong>Modern:</strong> Purple tech staple + flat-design app icons</li>
+                <li><strong>Artistic:</strong> Digital icons clash with physical paintbrushes</li>
+            </ul>
+        </div>
+
+        <div class="conclusion">
+            <h2 style="margin-bottom: 20px; font-size: 2.5em;">Conclusion</h2>
+            <p>The color choices aren't just aesthetic. Purple/pink sets a creative, youthful tone while giving white text legibility. The vibrant tool icons communicate industry and diversity while directing eye movement. Together, they produce an emotional tone that feels <strong>playful, modern, and artistic</strong> — exactly what you'd want for a design exhibition trying to attract new-generation creatives to Sarit Centre.</p>
+        </div>
+
+        <div class="signature">
+            <p><strong>Keith Singi GCA/036/2022<strong></p>
+            <p><strong>Design Exhibition • CMG 423</strong></p>
+        </div>
+
+        <div class="footer">
+            <p>🎨 A perfect digital companion to the "Beyond the Canvas" poster</p>
+        </div>
+    </div>
+</body>
+</html>
